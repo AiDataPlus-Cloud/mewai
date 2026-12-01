@@ -1,22 +1,26 @@
 # MewAi
 
-Premium Hindi-English chatbot UI. Configuration is browser-local: Cohere API key, image-generation toggle, and system prompt are stored in this browser's `localStorage`.
+Premium Hindi-English chatbot UI with **browser-only configuration**. Cohere API key, image-generation toggle, and system prompt are saved in this browser's `localStorage`.
 
-## Browser-only setup
-1. Publish the repository with GitHub Pages.
-2. Open MewAi and press the **⚙ Configuration** icon.
-3. Paste your own Cohere API key.
-4. Set **Image generation enabled** as desired.
-5. Customize the **System prompt** and press **Save settings**.
+## Setup
+1. Publish this repository with GitHub Pages.
+2. Open the website and click **⚙ Configuration**.
+3. Enter your Cohere API key.
+4. Turn image generation on/off.
+5. Edit the system prompt if desired, then click **Save settings**.
 
-The settings are saved in this browser only. They are not synchronized to another device or browser. Clearing site data removes them.
+Settings remain in this browser only; they are not synced to other devices. Clearing site data removes them.
 
-## Important browser-only limitations
-- This version calls Cohere directly from browser JavaScript. Cohere's API requires a bearer API key, and browser cross-origin requests may be blocked by CORS. If the browser reports a CORS/network error, there is no client-side workaround that can reliably fix it; a server-side proxy would be required, but this project configuration intentionally does not use one.
-- The API key is stored in localStorage and can be read by scripts running on the same site. Use only your own key, never use a shared/public device, and do not publish your key in the repository.
-- Perchance image generation uses its public iframe/message flow. Availability, limits, and compatibility can change.
-- Cohere usage is subject to your account's model access, rate limits, and billing/trial restrictions.
+## Browser-only design
+- The frontend calls Cohere's Chat API directly from the browser.
+- No backend, serverless Worker, or database is used.
+- Image prompt creation uses Cohere; image generation uses the public Perchance iframe/message flow. Perchance availability and interface may change.
 
-## Files
-- `index.html` — UI, settings modal, localStorage, direct Cohere calls, Perchance image flow
-- `worker.js` — optional older proxy example; not used by this browser-only UI
+## Security and limitations
+- Your Cohere key is stored in `localStorage` and sent directly from the browser to Cohere. Any JavaScript running on this website could potentially read it. Use your own key, do not use a shared device, and never commit the key to GitHub.
+- Cohere model access, trial/production limits, and billing depend on your Cohere account.
+- Browser direct API requests depend on Cohere's CORS support. If a browser network/CORS error occurs, a backend proxy would normally be needed, but this version intentionally avoids one.
+- GitHub Pages is static hosting; it does not provide a backend for this app.
+
+## Main file
+- `index.html` — UI, configuration panel, localStorage settings, direct Cohere calls, and Perchance image flow.
